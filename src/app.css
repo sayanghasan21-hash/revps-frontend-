@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		@apply bg-boutique-50 text-boutique-900 antialiased;
+	}
+}
+
+@layer components {
+	.side-drawer {
+		@apply fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl z-50
+			translate-x-0 transition-transform duration-300 ease-out;
+	}
+
+	.side-drawer.closed {
+		@apply translate-x-full;
+	}
+
+	.drawer-backdrop {
+		@apply fixed inset-0 bg-black/30 z-40 transition-opacity duration-300;
+	}
+
+	.drawer-backdrop.closed {
+		@apply opacity-0 pointer-events-none;
+	}
+}
+
+@layer utilities {
+	.text-balance {
+		text-wrap: balance;
+	}
+}
